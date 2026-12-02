@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a1730">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Angel Tower Defense • v2.18.0</title>
+<title>Angel Tower Defense • v2.18.1</title>
 <style>
 :root {--bg:#081630;--pane:#1a3260;--pane2:#14264a;--line:rgba(201,229,255,.20);--text:#f2f8ff;--muted:#bfd2ed;--gold:#ffdc61;--green:#66e8b4;--sky:#74eaf7;--red:#ff8181;}
 * {box-sizing:border-box}
@@ -297,14 +297,24 @@ button:disabled {opacity:.55;cursor:not-allowed}
 
 .shopTabs{gap:2px;grid-template-columns:repeat(5,minmax(0,1fr));}.shopTab{font-size:clamp(6px,.72vw,9px);letter-spacing:-.045em;padding:5px 1px;line-height:1.1;white-space:nowrap;overflow:hidden;min-width:0;}.shopTab small{font-size:7px;line-height:1.1;}
 .heroShopPortrait{width:100%;height:105px;object-fit:contain;background:#4b3429;border-radius:6px}.heroProgress{height:11px;border-radius:7px;overflow:hidden;background:#223853;border:1px solid #89cbf0}.heroProgress>div{height:100%;background:#f8d565;width:0}.slurpyTabBar button{min-width:0;font-size:10px}.heroShopPortrait+ h3{margin-top:3px}#heroPortrait{object-fit:contain;width:82px;height:112px;background:#28394c}</style>
+<style>
+#angelStudioSplash{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#000;color:white;animation:studioScreen 3.4s both;pointer-events:auto}
+#angelStudioSplash .studioLockup{display:flex;align-items:center;gap:clamp(12px,3vw,32px);animation:studioLogo 3.4s both;padding:20px}
+#angelStudioSplash svg{width:clamp(75px,16vw,152px);height:auto;flex:none}
+#angelStudioSplash strong{font:700 clamp(25px,6vw,64px)/1.05 system-ui,sans-serif;letter-spacing:.035em;white-space:nowrap}
+@keyframes studioLogo{0%,9%{opacity:0;transform:translateY(5px)}30%,75%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes studioScreen{0%,86%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#angelStudioSplash{animation-duration:1.5s}#angelStudioSplash .studioLockup{animation-duration:1.5s;transform:none}}
+</style>
 </head>
 <body>
+<div id="angelStudioSplash" role="img" aria-label="Angel Studios"><div class="studioLockup"><svg viewBox="0 0 128 128" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 48C16 46 17 30 27 29C23 17 37 12 45 17C48 5 63 5 69 14C80 4 93 12 94 23C109 20 116 33 108 42C115 47 113 56 106 59M25 49Q19 60 27 68M103 49Q109 65 101 70M28 65C25 94 43 111 64 113C87 111 103 93 101 65"/><path d="M34 44q-4-12 8-11q-3-10 8-10m8 4q10-14 17-3m10 3q13 0 10 14M24 58h6m68 0h7M57 64q7-5 14 0"/><rect x="30" y="53" width="28" height="22" rx="9"/><rect x="70" y="53" width="28" height="22" rx="9"/><circle cx="45" cy="64" r="4" fill="white" stroke="none"/><circle cx="83" cy="64" r="4" fill="white" stroke="none"/><path d="M64 69q-6 9 1 10m-12 13q11 8 22 0"/></svg><strong>Angel Studios</strong></div></div>
 <div id="app">
  <section id="menuScreen" class="screen active" aria-label="Main menu">
   <div class="topCorner"><button id="fullBtn" class="smallIcon" title="Fullscreen / landscape" aria-label="Fullscreen">⛶</button></div>
   <div class="menuLayout">
    <section class="hero"><span class="eyebrow">✦ COLD CHICKEN REBALANCE ✦</span><h1><b>ANGEL</b><span>TOWER DEFENSE</span></h1><p>Defend the meadow with fried chicken and your friends. 24 towers, 3 Heroes, 9 Paragons, 8 maps, and three difficulties!</p><div class="heroArt"><img class="heroPortrait angelPortrait" alt="Angel character" /><img class="miniPreview meadowPicture" alt="Femboy Meadow map preview" /></div></section>
-   <nav class="bigMenu" aria-label="Game menu"><div class="menuHeading"><strong>MAIN MENU</strong><small>NEW 2.18.0</small></div><div class="menuItems">
+   <nav class="bigMenu" aria-label="Game menu"><div class="menuHeading"><strong>MAIN MENU</strong><small>NEW 2.18.1</small></div><div class="menuItems">
      <button class="btn btnGold" id="playBtn"><span>▶ NEW GAME</span><small>8 MAPS</small></button>
      <button class="btn btnGreen" id="continueBtn" style="display:none"><span>💾 CONTINUE</span><small>SAVED RUN</small></button>
      <button class="btn" id="knowledgeBtn"><span>🥤 KALEB’S SLURPY SHOP</span><small id="menuBucks">0 AB</small></button>
@@ -321,7 +331,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
      <input id="menuMusicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*" hidden aria-label="Choose menu music from device" />
    </div>
    <div class="menuFoot"><span>🟢 WAVES 1–80 READY</span><span>↻ LANDSCAPE MODE</span></div></nav>
-  </div><div class="versionTag">ANGEL TOWER DEFENSE • VERSION 2.18.0 · COLD CHICKEN REBALANCE</div>
+  </div><div class="versionTag">ANGEL TOWER DEFENSE • VERSION 2.18.1 · ANGEL STUDIOS</div>
  </section>
 <section id="knowledgeScreen" class="screen" aria-label="Kaleb’s Slurpy Shop"><div id="knowledgePage" class="slurpyStore">
 <div class="slurpyStoreHeader"><button id="backKnowledge" class="ckHeaderBack">◀ BACK</button><div class="slurpySign"><span>🥤</span><strong>KALEB'S<br>SLURPY SHOP</strong></div><div class="slurpyMoney" id="knowledgeWallet">0 ANGEL BUCKS</div></div>
@@ -712,6 +722,7 @@ for(let w=41;w<=59;w++)WAVES.push(lateWave(w));
 WAVES.push(['tomato']); // Only a slow, camouflaged 360 HP tomato initially spawns on Wave 60.
 for(let w=61;w<=79;w++)WAVES.push(lateWave(w));
 WAVES.push(['koolaid']); // Wave 80: only the 1,800 HP Grape Kool-Aid boss initially spawns.
+for(let i=0;i<28;i++)WAVES[i]=WAVES[i].filter(type=>type!=='metalapple');
 const TOTAL_WAVES=WAVES.length;
 function waveLimit(difficulty=S?.difficulty||selectedDifficulty){return {easy:40,normal:60,hard:80}[difficulty]||80;}
 function normalHP(wave){return S.difficulty==='normal'&&wave>=41?1.5:difficultySettings().hp;}
@@ -1741,7 +1752,7 @@ function openRoster(){
  const intro=SHOP_CATEGORIES.map(category=>'<h3>'+category.icon+' '+category.label+' TOWERS</h3>'+category.types.map(type=>{const def=TOWERS[type];return '<div class="selectionHead"><img src="'+towerPortrait(type)+'" alt="'+def.name+'"><div><b>'+def.name+'</b><p>'+def.cost+' 🍗 (Easy base) · '+def.description+'</p></div></div><ul class="compactList">'+def.upgrades.map(u=>'<li>'+u.name+' — '+u.cost+' 🍗 → '+u.tier2.name+' — '+u.tier2.cost+' 🍗 → '+u.tier3.name+' — '+u.tier3.cost+' 🍗 → '+u.tier4.name+' — '+u.tier4.cost+' 🍗'+(u.tier5?' → '+u.tier5.name+' — '+u.tier5.cost+' 🍗':'')+'</li>').join('')+'</ul>'}).join('')).join('');
  showModal('♟ YOUR TOWERS',intro,[{text:'CLOSE',style:'btnGold'}]);
 }
-function openChangelog(){showModal('✦ UPDATE LOG','<h3>VERSION 2.18.0 · COLD CHICKEN REBALANCE</h3><ul class="compactList"><li>Easy ends at 40, Normal at 60, Hard at 80. Normal keeps +10% tower costs; enemy HP matches Easy through 40, then +50% HP and increasing speed.</li><li>One retry per Easy/Normal run: restore the failed wave’s starting state and add 2,000 chicken. Hard has no retry.</li><li>Cold Angel: 500 Angel Bucks, 650 chicken, 20 base pierce, long-range freezing chicken. Boss freeze unlocks at level 20.</li></ul><h3>VERSION 2.17.0 · HEROES OF CHICKEN</h3><ul class="compactList"><li>Chef Angel and Baby Angel: 500 Angel Bucks each in Kaleb’s shop. Equip one before a new run; 650 chicken on Easy. Gain one level per four cleared waves; abilities at 3, 10, and 20.</li><li>Level 20 costumes, Angel buffs, Baby bonus chicken, and sandbox max-level testing.</li></ul><h3>VERSION 2.16.0 · INFINITE CHOMPER</h3><ul class="compactList"><li>Fruitshredder Paragon: 10 million chicken on Easy; unlimited capture, 500 damage per chew, 1,000 chicken per swallow, roaming and running, animated burps send survivors to the start with permanent 20 DPS poison and 5×/10× damage vulnerability.</li><li>Smaller five-slot floaty and compact tower tabs.</li></ul><h3>VERSION 2.15.0 · CHICKEN ISLANDS</h3><ul class="compactList"><li>New Hard map: two small islands in a vast ocean with a wooden enemy walkway. Water towers can be placed in open water, land towers on the islands.</li><li>Low-Lag Mode prevents decorative particle creation, caps visual effects and caches the map background. Damage and attacks remain unchanged.</li></ul><h3>VERSION 2.14.0 · CHICKEN OF THE SEAS</h3><ul class="compactList"><li>Pirate Chicken: water-only military tower with 15 upgrades and Chicken of the Seas Paragon.</li><li>New POWERS tab: 1,000 chicken Water Floaty, five water tower spaces on clear land.</li></ul>'+ 
+function openChangelog(){showModal('✦ UPDATE LOG','<h3>VERSION 2.18.1 · ANGEL STUDIOS</h3><ul class="compactList"><li>Metal Apples now begin on Wave 29 with shiny steel apple armor.</li><li>Classic fruit artwork is restored in Low-Lag Mode using cached sprites.</li><li>Chicken balance and affordable upgrades now refresh during waves, including after starting a new run or loading a save.</li><li>New Angel Studios opening logo.</li></ul><h3>VERSION 2.18.0 · COLD CHICKEN REBALANCE</h3><ul class="compactList"><li>Easy ends at 40, Normal at 60, Hard at 80. Normal keeps +10% tower costs; enemy HP matches Easy through 40, then +50% HP and increasing speed.</li><li>One retry per Easy/Normal run: restore the failed wave’s starting state and add 2,000 chicken. Hard has no retry.</li><li>Cold Angel: 500 Angel Bucks, 650 chicken, 20 base pierce, long-range freezing chicken. Boss freeze unlocks at level 20.</li></ul><h3>VERSION 2.17.0 · HEROES OF CHICKEN</h3><ul class="compactList"><li>Chef Angel and Baby Angel: 500 Angel Bucks each in Kaleb’s shop. Equip one before a new run; 650 chicken on Easy. Gain one level per four cleared waves; abilities at 3, 10, and 20.</li><li>Level 20 costumes, Angel buffs, Baby bonus chicken, and sandbox max-level testing.</li></ul><h3>VERSION 2.16.0 · INFINITE CHOMPER</h3><ul class="compactList"><li>Fruitshredder Paragon: 10 million chicken on Easy; unlimited capture, 500 damage per chew, 1,000 chicken per swallow, roaming and running, animated burps send survivors to the start with permanent 20 DPS poison and 5×/10× damage vulnerability.</li><li>Smaller five-slot floaty and compact tower tabs.</li></ul><h3>VERSION 2.15.0 · CHICKEN ISLANDS</h3><ul class="compactList"><li>New Hard map: two small islands in a vast ocean with a wooden enemy walkway. Water towers can be placed in open water, land towers on the islands.</li><li>Low-Lag Mode prevents decorative particle creation, caps visual effects and caches the map background. Damage and attacks remain unchanged.</li></ul><h3>VERSION 2.14.0 · CHICKEN OF THE SEAS</h3><ul class="compactList"><li>Pirate Chicken: water-only military tower with 15 upgrades and Chicken of the Seas Paragon.</li><li>New POWERS tab: 1,000 chicken Water Floaty, five water tower spaces on clear land.</li></ul>'+ 
  '<h3>VERSION 2.13.1 · PARAGON POWER</h3><ul class="compactList"><li>Golden God: 5,000–10,000 damage per golden fried chicken, directly aimed volleys, repeated hits after ricochets and refreshed projectile pool.</li><li>Mar: visible gas cloud missiles, trails and aura in both graphics modes.</li><li>King of Schaffers: stronger and faster assistants, 8,000 damage explosions, and Hoir fires his own 1,200+ damage bolts. All previous passives and saves preserved.</li></ul>'+
  '<h3>VERSION 2.13.0 · GOLDEN ASCENSION</h3><ul class="compactList"><li>Golden Angel Paragon: 40 million chicken on Easy. Eight bouncing gold plasma shots; 500 bonus chicken on marked fruit defeats. Random 20-second Golden Ascension once per round: double damage, 250% sell value, regular gold marks.</li><li>Golden Apple moves three times faster. Low-Lag Mode: lower rendering resolution, simplified fruit, reduced shadows and particles, fewer UI refreshes and spatial ricochet checks.</li></ul>'+
  '<h3>VERSION 2.12.0 · KALEB’S SLURPY SHOP</h3><ul class="compactList"><li>Earn Angel Bucks on Wave 80 wins: easy maps 100/200/300, hard maps 200/400/600. Repeat runs count; Sandbox does not.</li><li>12 permanent Chicken Knowledge upgrades in Economy, Survival and Combat. Purchases and wallet save separately from runs and activate on new games.</li><li>Classic wooden Slurpy Shop with talking Kaleb, purchase dialogue and broke jokes. All six Paragons and Fruitshredder remain.</li></ul>'+
@@ -1966,7 +1977,7 @@ function openChangelog(){showModal('✦ UPDATE LOG','<h3>VERSION 2.18.0 · COLD 
  '<h3>VERSION 0.1.0 · THE BEGINNING</h3><p>Added the landscape main menu.</p>',
  [{text:'CLOSE',style:'btnGold'}]);}
 function openAbout(){showModal('ⓘ ABOUT ANGEL TD',
- '<p><b>Angel Tower Defense · v2.18.0</b></p><p>Play sideways. Choose EASY MAPS for Femboy Meadow, Goonism, Peaceful Goon Site, Detention and Chicken Restaurant, or HARD MAPS for Abandoned Femcity, Mount Goonmore and Chicken Islands. Then pick Classic (Easy, Normal, Hard) or Sandbox (unlocked on this map after winning Classic on Normal or Hard)! Place land towers off enemy lanes and water. Only Joel can deploy in flooded areas; Chicken Restaurant has no water. Choose up to two upgrade paths with one Tier 4 per tower; every tower can advance that chosen path to a powerful Tier 5.</p><p>Paragons include Wyatt, Angel, Mynor and Ziggy. Ziggy is created by fusing all Ziggies after owning all three Tier 5 branches and paying 750,000 chicken. Degree 1–100 scales with total damage, money and number of Ziggies. New boss spawns lose 25% starting HP while he is active. Six sequential map-specific challenge modes are available after difficulty selection: Classic, Normal Only, Military Only, Magic Only, Support Only, and 1/2 Fried Chicken. The first Angel is free each run in eligible modes.</p><p>NEW v2.5.2: Hot Chicken Factory drops spikes at random nearby track positions; Golden Apple moves five times faster and has a compact boss health bar; defeated Fruit Collection entries open detailed stats with a top-right BACK button.</p><p>NEW v2.5.1: Rat Flipper launches much bigger shells high into the air before they rain down on the chosen target, with massive Tier 5 bombs and short animated impact explosions. Fire Chicken remains balanced at 10 / 25 / 50 DPS at Tiers 3 / 4 / 5.</p><p>NEW v2.4.0: BABY SCHAFFERS Beast Handler (Support, 750 chicken): Fire Chicken, Goon Gator and Dinosaur with three Tier 5 paths! YOU FAILED now lists every fruit type that escaped during the final wave. BBNOŁARP correctly appears and damages metal apples. On Endless Wave 100, fight the 1,000,000 HP GOLDEN APPLE! His giant top-of-screen health bar turns green to red as it empties, and he spits 20 random enemies for every 100,000 damage. Craig’s mini classmates deal CONTACT DAMAGE, with shooting unlocked only at his top Tier 5.</p><p>NEW v2.0: BABY ZIGGY (Normal, 550 chicken) fires two 2-damage, 1-pierce water shots, with blazing, critical-bounty and knockback upgrade paths. The Chicken Restaurant map alternates left/right hallway entrances and forces three office laps before fruit reach the security desk. Kaleb and Yuyo now carry colorful toy-style blasters.</p><p>New in v1.9: Eric the Druid, a 500-chicken Magic tower firing three wooden stakes with fifteen nature upgrades. Select any tower to see its personal DAMAGE DEALT counter, saved with the run.</p><p>V1.8 added Mr. Hoir (Support, 350 chicken) builds tiny Mr. Schaffers sentries, spreads foam that improves nearby tower attack speed and damage, and uses stunning nail shots and school traps. The new Detention classroom map has a long route and an every-eighth-wave bell event.</p><p>Kaleb requires a locked aim point: select him, tap SET AIM, then choose any point on the battlefield. His Slurpy gun fires toward that point. Yuyo is a global-range sniper with piercing and 10× speed options.</p><p>Defend 200 hearts on Easy through 40 waves, 150 on Normal through 60, or 100 on Hard through 80, then continue the winning run in Endless. Every endless wave raises enemy health and speed, with extreme difficulty around Wave 320. Golden Angel fires rapid magic shots, with plasma that breaks metal armor. Purple grapes resist both Ziggy and Golden Angel. White berries arrive Wave 19, blackberries on Wave 35. Purple grapes become camo on Wave 52; metal apples can be damaged by Harrison, Ziggy bombs, Eh Koe acid, Mynor ice Mar’s Fire Farts and Golden Angel plasma. Dragon fruit wears a gas mask and resists Mar/Eh Koe. Tomato is a slow camo boss on Wave 60, and Grape Kool-Aid is the huge final boss on Wave 80.</p>',
+ '<p><b>Angel Tower Defense · v2.18.1</b></p><p>Play sideways. Choose EASY MAPS for Femboy Meadow, Goonism, Peaceful Goon Site, Detention and Chicken Restaurant, or HARD MAPS for Abandoned Femcity, Mount Goonmore and Chicken Islands. Then pick Classic (Easy, Normal, Hard) or Sandbox (unlocked on this map after winning Classic on Normal or Hard)! Place land towers off enemy lanes and water. Only Joel can deploy in flooded areas; Chicken Restaurant has no water. Choose up to two upgrade paths with one Tier 4 per tower; every tower can advance that chosen path to a powerful Tier 5.</p><p>Paragons include Wyatt, Angel, Mynor and Ziggy. Ziggy is created by fusing all Ziggies after owning all three Tier 5 branches and paying 750,000 chicken. Degree 1–100 scales with total damage, money and number of Ziggies. New boss spawns lose 25% starting HP while he is active. Six sequential map-specific challenge modes are available after difficulty selection: Classic, Normal Only, Military Only, Magic Only, Support Only, and 1/2 Fried Chicken. The first Angel is free each run in eligible modes.</p><p>NEW v2.5.2: Hot Chicken Factory drops spikes at random nearby track positions; Golden Apple moves five times faster and has a compact boss health bar; defeated Fruit Collection entries open detailed stats with a top-right BACK button.</p><p>NEW v2.5.1: Rat Flipper launches much bigger shells high into the air before they rain down on the chosen target, with massive Tier 5 bombs and short animated impact explosions. Fire Chicken remains balanced at 10 / 25 / 50 DPS at Tiers 3 / 4 / 5.</p><p>NEW v2.4.0: BABY SCHAFFERS Beast Handler (Support, 750 chicken): Fire Chicken, Goon Gator and Dinosaur with three Tier 5 paths! YOU FAILED now lists every fruit type that escaped during the final wave. BBNOŁARP correctly appears and damages metal apples. On Endless Wave 100, fight the 1,000,000 HP GOLDEN APPLE! His giant top-of-screen health bar turns green to red as it empties, and he spits 20 random enemies for every 100,000 damage. Craig’s mini classmates deal CONTACT DAMAGE, with shooting unlocked only at his top Tier 5.</p><p>NEW v2.0: BABY ZIGGY (Normal, 550 chicken) fires two 2-damage, 1-pierce water shots, with blazing, critical-bounty and knockback upgrade paths. The Chicken Restaurant map alternates left/right hallway entrances and forces three office laps before fruit reach the security desk. Kaleb and Yuyo now carry colorful toy-style blasters.</p><p>New in v1.9: Eric the Druid, a 500-chicken Magic tower firing three wooden stakes with fifteen nature upgrades. Select any tower to see its personal DAMAGE DEALT counter, saved with the run.</p><p>V1.8 added Mr. Hoir (Support, 350 chicken) builds tiny Mr. Schaffers sentries, spreads foam that improves nearby tower attack speed and damage, and uses stunning nail shots and school traps. The new Detention classroom map has a long route and an every-eighth-wave bell event.</p><p>Kaleb requires a locked aim point: select him, tap SET AIM, then choose any point on the battlefield. His Slurpy gun fires toward that point. Yuyo is a global-range sniper with piercing and 10× speed options.</p><p>Defend 200 hearts on Easy through 40 waves, 150 on Normal through 60, or 100 on Hard through 80, then continue the winning run in Endless. Every endless wave raises enemy health and speed, with extreme difficulty around Wave 320. Golden Angel fires rapid magic shots, with plasma that breaks metal armor. Purple grapes resist both Ziggy and Golden Angel. White berries arrive Wave 19, blackberries on Wave 35. Purple grapes become camo on Wave 52; metal apples can be damaged by Harrison, Ziggy bombs, Eh Koe acid, Mynor ice Mar’s Fire Farts and Golden Angel plasma. Dragon fruit wears a gas mask and resists Mar/Eh Koe. Tomato is a slow camo boss on Wave 60, and Grape Kool-Aid is the huge final boss on Wave 80.</p>',
  [{text:'CLOSE',style:'btnGold'}]);}
 
 
@@ -3790,8 +3801,7 @@ function update(dt){
  for(const blast of S.ratBlasts||[])blast.life-=dt;
  if(S.ratBlasts)S.ratBlasts=S.ratBlasts.filter(blast=>blast.life>0);
  if(S.active&&!S.sandbox&&!S.spawnList.length&&!S.enemies.length)waveFinished();
- if(S.elapsed-lastHudStamp>=(lowFX?.45:.14)){lastHudStamp=S.elapsed;updateHUD()}
- if(S.elapsed-lastShopStamp>=(lowFX?1.8:.75)){lastShopStamp=S.elapsed;renderShopPriceOnly()}
+
  saveClock+=dt;if(saveClock>10){saveClock=0;saveRun()}
 }
 function pointNearPath(x,y){
@@ -3969,6 +3979,40 @@ function drawSpecialBoss(e){
  g.fillStyle='#2b1834';g.beginPath();g.ellipse(0,43,29,18,0,0,PI*2);g.fill();g.restore();
 }
 const lowFruitIcons=new Map();
+const classicFruitCache=new Map();
+function classicFruitSprite(type){if(classicFruitCache.has(type))return classicFruitCache.get(type);const c=document.createElement('canvas');c.width=c.height=140;const g=c.getContext('2d');const e={type,x:70,y:70,r:fruit[type].r};g.font='50px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.shadowBlur=0;
+if(e.type==='grape'||e.type==='purplegrape'){
+   const isPurple=e.type==='purplegrape';
+   g.save();g.translate(e.x,e.y);
+   g.shadowColor=isPurple?'#5c1f83':'#2f7527';g.shadowBlur=lowFX?0:5;g.shadowOffsetY=3;
+   const grapes=[[-10,-12],[5,-13],[17,-9],[-17,-1],[-2,0],[12,2],[-10,13],[4,16],[-3,27]];
+   for(const [gx,gy] of grapes){g.beginPath();g.arc(gx,gy,10,0,PI*2);g.fillStyle=isPurple?'#9847d5':'#9de354';g.strokeStyle=isPurple?'#512470':'#4a9b2e';g.lineWidth=2.4;g.fill();g.stroke();g.beginPath();g.arc(gx-3,gy-3,2.6,0,PI*2);g.fillStyle=isPurple?'#e8c7ff':'#d5ffac';g.fill()}
+   g.shadowBlur=lowFX?0:0;g.beginPath();g.ellipse(-2,-24,12,5,-.4,0,PI*2);g.fillStyle=isPurple?'#7069cc':'#329341';g.fill();g.strokeStyle=isPurple?'#463d92':'#24602f';g.lineWidth=2;g.stroke();
+   g.restore();
+   if(isPurple){g.font='bold 18px system-ui';g.fillStyle='#fff3ff';g.strokeStyle='#602284';g.lineWidth=4;g.strokeText('✦',e.x+23,e.y-30);g.fillText('✦',e.x+23,e.y-30);}
+  }else if(e.type==='blackberry'||e.type==='whiteberry'){
+   const dark=e.type==='blackberry';
+   g.save();g.translate(e.x,e.y);g.shadowColor=dark?'#30133f':'#bfc8dc';g.shadowBlur=lowFX?0:9;
+   const clusters=[[-10,-9],[1,-12],[12,-7],[-13,3],[-2,1],[10,5],[-7,14],[5,15]];
+   for(const [ox,oy] of clusters){g.fillStyle=dark?'#292034':'#f7f8ff';g.strokeStyle=dark?'#5c426c':'#bec7e5';g.lineWidth=1.9;
+     g.beginPath();g.arc(ox,oy,7.5,0,PI*2);g.fill();g.stroke();
+     g.fillStyle=dark?'#9c6baf':'#ffffff';g.beginPath();g.arc(ox-2,oy-2,1.8,0,PI*2);g.fill()}
+   g.strokeStyle='#4a7f3b';g.lineWidth=4;g.beginPath();g.moveTo(0,-17);g.lineTo(4,-26);g.stroke();g.restore();
+  }else if(e.type==='zebracake'){
+   g.save();g.translate(e.x,e.y);g.rotate(.10);g.fillStyle='#fff0d6';g.strokeStyle='#7c503b';g.lineWidth=5;g.beginPath();g.roundRect(-34,-27,68,54,10);g.fill();g.stroke();
+   g.fillStyle='#54372d';for(let i=0;i<5;i++){g.save();g.translate(-26+i*13,0);g.rotate(-.5);g.fillRect(-3,-26,7,52);g.restore()}
+   g.fillStyle='#fffdf6';g.beginPath();g.roundRect(-29,-26,58,11,5);g.fill();g.restore();
+  }else if(e.type==='cheezit'){
+   g.save();g.translate(e.x,e.y);g.rotate(-.10);g.fillStyle='#f09a34';g.strokeStyle='#cf641e';g.lineWidth=6;g.beginPath();g.roundRect(-44,-44,88,88,13);g.fill();g.stroke();g.fillStyle='#8b541b';for(let k=0;k<12;k++){let xx=(k%4)*19-28,yy=Math.floor(k/4)*23-24;g.beginPath();g.arc(xx,yy,3,0,PI*2);g.fill()}g.fillStyle='#eeca8b';g.beginPath();g.arc(0,0,8,0,PI*2);g.fill();g.restore();
+  }else if(e.type==='metalapple'){
+   g.save();g.translate(e.x,e.y);g.shadowBlur=0;
+   const steel=g.createLinearGradient(-30,-25,29,30);steel.addColorStop(0,'#465563');steel.addColorStop(.22,'#b4c4d3');steel.addColorStop(.36,'#f7fbff');steel.addColorStop(.49,'#8292a4');steel.addColorStop(.71,'#d4dce5');steel.addColorStop(1,'#465463');
+   g.beginPath();g.moveTo(0,-19);g.bezierCurveTo(-37,-39,-42,3,-21,25);g.bezierCurveTo(-10,38,-4,28,0,29);g.bezierCurveTo(12,35,24,30,31,12);g.bezierCurveTo(44,-25,19,-32,0,-19);g.closePath();g.fillStyle=steel;g.fill();g.strokeStyle='#364453';g.lineWidth=3;g.stroke();
+   g.strokeStyle='#4b5a68';g.lineWidth=2;g.beginPath();g.moveTo(-24,5);g.quadraticCurveTo(0,-3,30,8);g.stroke();g.strokeStyle='#edf6ff';g.lineWidth=1.5;g.beginPath();g.moveTo(-24,7);g.quadraticCurveTo(0,-1,30,10);g.stroke();
+   for(const [x,y] of [[-20,0],[20,3],[-14,19],[14,20]]){g.fillStyle='#344553';g.beginPath();g.arc(x,y,3.6,0,PI*2);g.fill();g.fillStyle='#d9e5ef';g.beginPath();g.arc(x-.8,y-.8,2,0,PI*2);g.fill();}
+   g.strokeStyle='#596978';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(0,-19);g.lineTo(4,-34);g.stroke();g.fillStyle='#bac9d6';g.strokeStyle='#4c5d70';g.lineWidth=2;g.beginPath();g.ellipse(14,-28,12,5,-.45,0,PI*2);g.fill();g.stroke();g.restore();
+  }else {g.font=(e.type==='lettuce'?'64px':e.type==='pineapple'?'60px':'50px')+' "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';g.fillText(fruit[e.type].emoji,e.x,e.y);}
+classicFruitCache.set(type,c);return c;}
 function lowFruitIcon(type){if(!lowFruitIcons.has(type)){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.font='44px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(fruit[type]?.emoji||'🍎',32,34);lowFruitIcons.set(type,c)}return lowFruitIcons.get(type)}
 let mapRenderCache=null;
 function draw(){
@@ -4215,7 +4259,7 @@ function draw(){
    const p=e.shredProgress||0,scale=e.shredPhase==='pull'?1-.83*p*p:.17+.83*Math.min(1,p*2.1);
    g.translate(e.x,e.y);g.rotate((e.shredPhase==='pull'?p:1-p)*.38*Math.sin(e.id));g.scale(scale,scale);g.translate(-e.x,-e.y);
   }
-  g.shadowColor=lowFX?'transparent':'#1c370d98';g.shadowBlur=lowFX?0:7;g.shadowOffsetY=5;g.font='50px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';if(lowFX&&!FRUIT_BOSSES.has(e.type)){g.fillStyle=({apple:'#ee4d46',blueberry:'#5181d7',carrot:'#ff9a39',grape:'#82c94b',purplegrape:'#9545ce',blackberry:'#392445',whiteberry:'#f7f7f7',pineapple:'#edc643',lettuce:'#70b846',metalapple:'#bcc9d9',dragonfruit:'#ed70a8',zebracake:'#f6e7c7',cheezit:'#ef9935'})[e.type]||'#ef7f66';g.beginPath();g.arc(e.x,e.y,e.r,0,PI*2);g.fill();g.strokeStyle='#273f38';g.lineWidth=2;g.stroke();const iconSize=Math.min(e.r*1.7,55);g.drawImage(lowFruitIcon(e.type),e.x-iconSize/2,e.y-iconSize/2,iconSize,iconSize);}else if(e.type==='grape'||e.type==='purplegrape'){
+  g.shadowColor=lowFX?'transparent':'#1c370d98';g.shadowBlur=lowFX?0:7;g.shadowOffsetY=5;g.font='50px "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';if((lowFX&&!FRUIT_BOSSES.has(e.type)&&e.type!=='dragonfruit')||e.type==='metalapple'){g.drawImage(classicFruitSprite(e.type),e.x-70,e.y-70,140,140);}else if(e.type==='grape'||e.type==='purplegrape'){
    const isPurple=e.type==='purplegrape';
    g.save();g.translate(e.x,e.y);
    g.shadowColor=isPurple?'#5c1f83':'#2f7527';g.shadowBlur=lowFX?0:5;g.shadowOffsetY=3;
@@ -4239,9 +4283,12 @@ function draw(){
   }else if(e.type==='cheezit'){
    g.save();g.translate(e.x,e.y);g.rotate(-.10);g.fillStyle='#f09a34';g.strokeStyle='#cf641e';g.lineWidth=6;g.beginPath();g.roundRect(-44,-44,88,88,13);g.fill();g.stroke();g.fillStyle='#8b541b';for(let k=0;k<12;k++){let xx=(k%4)*19-28,yy=Math.floor(k/4)*23-24;g.beginPath();g.arc(xx,yy,3,0,PI*2);g.fill()}g.fillStyle='#eeca8b';g.beginPath();g.arc(0,0,8,0,PI*2);g.fill();g.restore();
   }else if(e.type==='metalapple'){
-   g.save();g.translate(e.x,e.y);g.fillStyle='#aeb8c7';g.strokeStyle='#3f546f';g.lineWidth=6;g.beginPath();g.arc(0,0,27,0,PI*2);g.fill();g.stroke();
-   g.strokeStyle='#eaf1ff';g.lineWidth=3;for(let j=0;j<6;j++){const a=j*PI/3;g.beginPath();g.moveTo(Math.cos(a)*15,Math.sin(a)*15);g.lineTo(Math.cos(a)*25,Math.sin(a)*25);g.stroke()}
-   g.font='34px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText('🍎',0,-2);g.restore();
+   g.save();g.translate(e.x,e.y);g.shadowBlur=0;
+   const steel=g.createLinearGradient(-30,-25,29,30);steel.addColorStop(0,'#465563');steel.addColorStop(.22,'#b4c4d3');steel.addColorStop(.36,'#f7fbff');steel.addColorStop(.49,'#8292a4');steel.addColorStop(.71,'#d4dce5');steel.addColorStop(1,'#465463');
+   g.beginPath();g.moveTo(0,-19);g.bezierCurveTo(-37,-39,-42,3,-21,25);g.bezierCurveTo(-10,38,-4,28,0,29);g.bezierCurveTo(12,35,24,30,31,12);g.bezierCurveTo(44,-25,19,-32,0,-19);g.closePath();g.fillStyle=steel;g.fill();g.strokeStyle='#364453';g.lineWidth=3;g.stroke();
+   g.strokeStyle='#4b5a68';g.lineWidth=2;g.beginPath();g.moveTo(-24,5);g.quadraticCurveTo(0,-3,30,8);g.stroke();g.strokeStyle='#edf6ff';g.lineWidth=1.5;g.beginPath();g.moveTo(-24,7);g.quadraticCurveTo(0,-1,30,10);g.stroke();
+   for(const [x,y] of [[-20,0],[20,3],[-14,19],[14,20]]){g.fillStyle='#344553';g.beginPath();g.arc(x,y,3.6,0,PI*2);g.fill();g.fillStyle='#d9e5ef';g.beginPath();g.arc(x-.8,y-.8,2,0,PI*2);g.fill();}
+   g.strokeStyle='#596978';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(0,-19);g.lineTo(4,-34);g.stroke();g.fillStyle='#bac9d6';g.strokeStyle='#4c5d70';g.lineWidth=2;g.beginPath();g.ellipse(14,-28,12,5,-.45,0,PI*2);g.fill();g.stroke();g.restore();
   }else if(e.type==='goldenapple'){
    drawGoldenAppleBoss(e);
   }else if(e.type==='watermelon'){
@@ -4389,9 +4436,14 @@ function draw(){
  }
 
 }
+let lastLiveMoney=null;
+function refreshLiveChicken(){if(!S)return;const value=S.sandbox?'∞':String(Number(S.money.toFixed(1)));const el=$('chickenCount');if(el.textContent!==value)el.textContent=value;}
 function frame(time){
  const raw=Math.max(0,Math.min(.05,(time-lastFrame)/1000||0));lastFrame=time;visualTime+=raw;
  if(screen==='play'&&S){if(!modalVisible&&!S.paused){let remaining=raw*S.speed;while(remaining>0.000001){const step=Math.min(lowFX&&S.speed>=6?.04:.025,remaining);update(step);remaining-=step;if(!S||S.finished)break}}
+  refreshLiveChicken();
+  if(time-lastHudStamp>=(lowFX?300:140)){lastHudStamp=time;updateHUD();}
+  if(time-lastShopStamp>=180){lastShopStamp=time;if(lastLiveMoney!==S.money){lastLiveMoney=S.money;renderShopPriceOnly();}}
   renderFlip=!renderFlip;if(!lowFX||renderFlip)draw();}
  requestAnimationFrame(frame);
 }
@@ -4463,6 +4515,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&modalVisible){if(screen==='play'&&S&&!S.finished&&S.paused){S.paused=false;updateHUD()}hideModal()}
  else if(e.key===' '&&screen==='play'&&S&&!S.active){e.preventDefault();startWave()}
 });
+const splash=document.getElementById('angelStudioSplash');if(splash){const dismiss=()=>splash.remove();splash.addEventListener('animationend',e=>{if(e.target===splash)dismiss()});splash.addEventListener('pointerdown',dismiss);setTimeout(dismiss,3600);}
 // Autoplay is attempted, but a user tap is required on many phones.
 syncMenuMusic();
 requestAnimationFrame(frame);
